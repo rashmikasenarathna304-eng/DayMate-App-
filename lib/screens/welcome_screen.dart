@@ -59,7 +59,13 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
           email: emailController.text.trim(),
           password: passwordController.text,
         );
-        showMessage(tr('සාර්ථකව ඇතුළු වුණා.', 'Logged in successfully.'));
+        if (!mounted) return;
+
+Navigator.of(context).pushReplacement(
+  MaterialPageRoute(
+    builder: (context) => const HomeScreen(),
+  ),
+); 
       } else {
         final response = await auth.signUp(
           email: emailController.text.trim(),
@@ -248,6 +254,29 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
       keyboardType: keyboardType,
       validator: validator,
       decoration: InputDecoration(labelText: label, prefixIcon: Icon(icon)),
+    );
+  }
+}
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('DayMate'),
+        backgroundColor: const Color(0xFF7652D6),
+        foregroundColor: Colors.white,
+      ),
+      body: const Center(
+        child: Text(
+          'Welcome to DayMate!',
+          style: TextStyle(
+            fontSize: 24,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+      ),
     );
   }
 }
