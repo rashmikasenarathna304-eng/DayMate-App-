@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../config/app_config.dart';
+import 'home_screen.dart';
 
 enum AuthMode { login, signUp }
 
@@ -42,13 +43,20 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
   }
 
   Future<void> submitAuth() async {
-    if (!formKey.currentState!.validate()) return;
-    if (!AppConfig.hasSupabaseConfig) {
-      showMessage(tr(
-        'Online ගිණුම් භාවිතයට Supabase සම්බන්ධ කළ යුතුයි.',
-        'Connect Supabase to enable online accounts.',
-      ));
-      return;
+    if (mode == AuthMode.login) {
+  await auth.signInWithPassword(
+    email: emailController.text.trim(),
+    password: passwordController.text,
+  );
+
+  if (!mounted) return;
+
+  Navigator.of(context).pushReplacement(
+    MaterialPageRoute(
+      builder: (context) => const HomeScreen(),
+    ),
+  );
+} else {;
     }
 
     setState(() => loading = true);
