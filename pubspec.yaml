@@ -1,7 +1,7 @@
-name: daymate_student
-description: DayMate student education and productivity app.
+name: daymate
+description: DayMate student productivity app
 publish_to: 'none'
-version: 0.2.0+2
+version: 1.0.0+1
 
 environment:
   sdk: '>=3.3.0 <4.0.0'
@@ -9,6 +9,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  cupertino_icons: ^1.0.8
   supabase_flutter: ^2.8.0
 
 dev_dependencies:

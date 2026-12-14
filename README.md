@@ -1,40 +1,18 @@
-# DayMate Student Android App
+# DayMate Flutter project
 
-Android-only Flutter starter for university students, school students and Daham Pasala students.
+This is a starter Flutter source project for the DayMate student app.
 
-## Included
-- Purple welcome screen
-- Login and create account UI
-- Sinhala / English toggle
-- Student education category selection: University, School, Daham Pasala
-- Supabase email/password authentication integration (configure credentials first)
+## Build on GitHub
+1. Upload the contents of this ZIP to a GitHub repository.
+2. Open **Actions**.
+3. Select **Build DayMate APK** and run the workflow, or push to `main`.
+4. Download the `daymate-release-apk` artifact after the workflow succeeds.
 
-## Not included by design
-- Teacher accounts
-- Teacher dashboard
-- Public admin registration or admin role selection
+## Supabase setup
+Add your Supabase project URL and anon key to `lib/config/app_config.dart`, or build with:
+`--dart-define=SUPABASE_URL=... --dart-define=SUPABASE_ANON_KEY=...`
 
-Any platform administrator functions, if needed later, should be private operational tools and not a student account type.
+Do not put a Supabase service-role key in a mobile app. Use only the anon/public key with suitable Row Level Security policies.
 
-## Setup
-1. Install Flutter stable and Android Studio / Android SDK.
-2. Extract this project and run `flutter pub get`.
-3. Configure a Supabase project and run the SQL in `supabase/schema.sql`.
-4. Start the app with:
-```bash
-flutter run \
-  --dart-define=SUPABASE_URL=https://YOUR_PROJECT.supabase.co \
-  --dart-define=SUPABASE_ANON_KEY=YOUR_SUPABASE_ANON_KEY
-```
-Without Supabase credentials, the UI can be previewed but cloud login and registration will not work.
-
-## APK build (not performed)
-```bash
-flutter build apk --release \
-  --dart-define=SUPABASE_URL=https://YOUR_PROJECT.supabase.co \
-  --dart-define=SUPABASE_ANON_KEY=YOUR_SUPABASE_ANON_KEY
-```
-The APK will be created at `build/app/outputs/flutter-apk/app-release.apk` after a successful build.
-
-## Security
-Use only the Supabase anon/publishable key in the client app, never the service_role key. Set up email confirmation and review Row Level Security before production. The education category is profile information, not an authorization role.
+## Note
+This ZIP contains the Flutter application source and a GitHub Actions workflow. The workflow generates the Android platform project before building, so the Android Gradle files are created in the runner.
