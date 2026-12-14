@@ -43,6 +43,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
   }
 
   Future<void> submitAuth() async {
+    final auth = Supabase.instance.client.auth;
     if (mode == AuthMode.login) {
   await auth.signInWithPassword(
     email: emailController.text.trim(),
