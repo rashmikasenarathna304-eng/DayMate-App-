@@ -42,13 +42,70 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
       ..showSnackBar(SnackBar(content: Text(message)));
   }
 
-  Future<void> submitAuth() async {
+  
+Future<void> submitAuth() async {
+  if (loading) return;
+
+  if (!formKey.currentState!.validate()) return;
+
+  setState(() => loading = true);
+
+  try {
     final auth = Supabase.instance.client.auth;
+
     if (mode == AuthMode.login) {
-  await auth.signInWithPassword(
-    email: emailController.text.trim(),
-    password: passwordController.text,
-  );
+      await auth.signInWithPassword(
+        email: emailController.text.trim(),
+        password: passwordController.text,
+      );
+
+      if (!mounted) return;
+
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(
+          builder: (context) => const HomeScreen(),
+        ),
+      );
+    } else {
+      final response = await auth.signUp(
+        email: emailController.text.trim(),
+        password: passwordController.text,
+        data: {
+          'display_name': nameController.text.trim(),
+          'education_type': educationType,
+          'institution_name': institutionController.text.trim(),
+          'account_type': 'student',
+        },
+      );
+
+      showMessage(
+        response.session == null
+            ? tr(
+                'ගිණුම සෑදුවා. Email එක තහවුරු කරන්න.',
+                'Account created. Please confirm your email.',
+              )
+            : tr(
+                'ගිණුම සාර්ථකව සෑදුවා.',
+                'Account created successfully.',
+              ),
+      );
+    }
+  } on AuthException catch (e) {
+    showMessage(e.message);
+  } catch (e) {
+    showMessage(
+      tr(
+        'දෝෂයක් ඇති වුණා. නැවත උත්සාහ කරන්න.',
+        'Something went wrong. Please try again.',
+      ),
+    );
+  } finally {
+    if (mounted) {
+      setState(() => loading = false);
+    }
+  }
+}
+
 
   if (!mounted) return;
 
